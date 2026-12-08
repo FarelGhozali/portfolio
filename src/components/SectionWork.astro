@@ -1,5 +1,6 @@
 ---
 import c from "../content.json";
+import { withBase } from "../utils/url";
 ---
 <section class="section wrap" id="work" aria-labelledby="w-h">
     <header class="section-head"><span class="note note--ink">{c.work.span_1}</span><span class="note">{c.work.span_2}</span></header>
@@ -20,7 +21,7 @@ import c from "../content.json";
           <div class="ws__actions"><button type="button" class="btn btn--ghost" data-ws-try hidden set:html={c.work.button_17_html}></button></div>
         </div>
         <div class="ws__art" aria-hidden="true">
-          <img class="ws__photo" data-b-wipe src={"/" + c.work.img_18_image} width="800" height="500" alt loading="lazy">
+          <img class="ws__photo" data-b-wipe src={withBase(c.work.img_18_image)} width="800" height="500" alt="" loading="lazy">
           <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">
             <g class="plot">
               <path class="wire" pathLength="1" data-p-draw d="M60 440 300 60h420" />
@@ -52,7 +53,7 @@ import c from "../content.json";
           <div class="ws__actions"><button type="button" class="btn btn--ghost" data-ws-try hidden set:html={c.work.button_24_html}></button></div>
         </div>
         <div class="ws__art" aria-hidden="true">
-          <img class="ws__photo" data-b-wipe src={"/" + c.work.img_25_image} width="800" height="500" alt loading="lazy">
+          <img class="ws__photo" data-b-wipe src={withBase(c.work.img_25_image)} width="800" height="500" alt="" loading="lazy">
           <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">
             <g class="plot">
               <path d="M40 60h225v160h-225z" class="wire" pathLength="1" />
@@ -83,7 +84,7 @@ import c from "../content.json";
           <div class="ws__actions"><a class="btn" href="#contact" set:html={c.work.a_31_html}></a></div>
         </div>
         <div class="ws__art" aria-hidden="true">
-          <img class="ws__photo" data-b-wipe src={"/" + c.work.img_32_image} width="800" height="500" alt loading="lazy">
+          <img class="ws__photo" data-b-wipe src={withBase(c.work.img_32_image)} width="800" height="500" alt="" loading="lazy">
           <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">
             <g class="plot">
               <path d="M230 130h340v200h-340z" class="wire" pathLength="1" />

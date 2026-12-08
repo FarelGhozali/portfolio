@@ -1,5 +1,6 @@
 ---
 import c from "../content.json";
+import { withBase } from "../utils/url";
 ---
 <footer class="site-footer wrap">
   <div class="grid-12 footer-top">
@@ -15,7 +16,7 @@ import c from "../content.json";
   <div class="footer-bottom note">
     <p class="copy"><span>{c.footer.span_23}</span><span>{c.footer.span_24}</span></p>
     <span class="hint" set:html={c.footer.span_25_html}></span>
-    <nav class="legal-links" aria-label="Legal"><a class="link" href="/privacy/">{c.footer.a_26}</a><a class="link" href="#top">{c.footer.a_27}</a></nav>
+    <nav class="legal-links" aria-label="Legal"><a class="link" href={withBase("/privacy/")}>{c.footer.a_26}</a><a class="link" href="#top">{c.footer.a_27}</a></nav>
   </div>
 </footer>
 <div class="grid-overlay" aria-hidden="true"><div class="grid-12"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>

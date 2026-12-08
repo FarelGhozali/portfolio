@@ -1,5 +1,11 @@
 ---
 import c from "../content.json";
+import { withBase } from "../utils/url";
+
+const canonicalUrl = new URL(
+  Astro.url.pathname,
+  Astro.site ?? "https://farelghozali.dev",
+).href;
 ---
 <!doctype html>
 <html lang={c.site.lang}>
@@ -8,12 +14,13 @@ import c from "../content.json";
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{c.site.title}</title>
 <meta name="description" content={c.site.description}>
-<link rel="icon" href="/img/favicon.svg">
+<link rel="canonical" href={canonicalUrl}>
+<link rel="icon" href={withBase("/img/favicon.svg")}>
 <script is:inline>(function(d){d.className="js";d.dataset.accent="blue";try{var t=localStorage.getItem("ct-theme"),a=localStorage.getItem("ct-accent");if(t)d.dataset.theme=t;if(a)d.dataset.accent=a;if(sessionStorage.getItem("ct-preloaded"))d.dataset.preloaded="yes"}catch(e){}})(document.documentElement)</script>
-<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href={withBase("/site.css")}>
 </head>
 <body>
 <slot />
-<script is:inline src="/site.js" defer></script>
+<script is:inline src={withBase("/site.js")} defer></script>
 </body>
 </html>

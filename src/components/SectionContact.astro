@@ -1,5 +1,11 @@
 ---
 import c from "../content.json";
+import { withBase } from "../utils/url";
+
+const privacyHtml = c.contact.p_22_html.replace(
+  'href="/privacy/"',
+  `href="${withBase("/privacy/")}"`,
+);
 ---
 <section class="section wrap cta" id="contact" aria-labelledby="c-h">
     <header class="section-head"><span class="note note--ink">{c.contact.span_1}</span><span class="note">{c.contact.span_2}</span></header>
@@ -23,7 +29,7 @@ import c from "../content.json";
           <div class="fld-wide fg-row"><button class="btn" type="submit"><span data-label>{c.contact.span_18}</span> <span class="arrow" aria-hidden="true">→</span></button><p class="fg-status" data-status role="status" aria-live="polite"></p></div>
         </div>
         <div class="fg-sent" tabindex="-1"><p class="fg-sent-h h3" set:html={c.contact.p_19_html}></p><p>{c.contact.p_20}</p><button class="btn btn--ghost" type="button" data-again>{c.contact.button_21}</button></div>
-        <p class="fg-privacy note" set:html={c.contact.p_22_html}></p>
+        <p class="fg-privacy note" set:html={privacyHtml}></p>
         <p class="credit note" set:html={c.contact.p_23_html}></p>
       </form>
     </div>
