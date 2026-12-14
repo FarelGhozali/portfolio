@@ -206,7 +206,7 @@ html.js:not(.motion-ready) :is([data-hero-generate],[data-hero-human]){visibilit
 .gen-word{display:inline-block;will-change:filter,opacity}
 .gen-caret{display:inline-block;position:relative;width:0;height:.82em;vertical-align:-.04em}
 .gen-caret::after{content:"";position:absolute;inset:0 auto 0 .08em;width:.08em;background:var(--accent)}
-.gen-caret.is-idle::after{animation:blink 1.1s step-end 4}
+.gen-caret.is-idle::after{animation:blink 1.1s step-end infinite}
 @keyframes blink{50%{opacity:0}}
 .hero__notes{display:flex;flex-wrap:wrap;gap:.5rem 2rem}
 .hero__terrain{display:none}
