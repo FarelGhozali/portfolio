@@ -1,9 +1,9 @@
 {
   "site": {
-    "name": "Contour",
+    "name": "Farel Ghozali",
     "lang": "en",
-    "title": "Ada Ferrer — front-end & AI developer for studios",
-    "description": "Ada Ferrer builds motion-heavy websites, CMS builds and AI features for design studios and agencies, from the first prototype to a clean handover."
+    "title": "Muhammad Farel Al Ghozali — Linux & Server Infrastructure",
+    "description": "Informatics Engineering student focused on Linux systems, self-hosted server infrastructure, containers, and reliable network setups."
   },
   "form": {
     "access_key": "fk_your_access_key"
@@ -13,7 +13,7 @@
     "span_2": "Surveying the site",
     "span_3": "rev. 2026",
     "span_4": "Human + machine",
-    "span_5_html": "Ada Ferrer<span class=\"brand__role\"> / web &amp; AI dev</span>",
+    "span_5_html": "Farel Ghozali<span class=\"brand__role\"> / linux &amp; server infra</span>",
     "span_6": "02",
     "span_7": "Work",
     "span_8": "03",
@@ -24,7 +24,7 @@
     "span_13": "Notes",
     "button_14": "⌘K",
     "button_15": "Menu",
-    "a_16": "Start a project"
+    "a_16": "Say hello"
   },
   "footer": {
     "p_1_html": "Have a brief that needs to move? <a class=\"link link--inline accent\" href=\"#contact\">Let's talk.</a>",
@@ -49,23 +49,23 @@
     "span_20": "0",
     "span_21": "Privacy spec · rev. 2026",
     "a_22": "Read →",
-    "span_23": "© 2026 Ada Ferrer",
-    "span_24": "Designed and built in Lisbon",
+    "span_23": "© 2026 Muhammad Farel Al Ghozali",
+    "span_24": "Built in Tangerang, Indonesia",
     "span_25_html": "Press <kbd>G</kbd> for the grid · <kbd>⌘K</kbd> for everything else",
     "a_26": "Privacy",
     "a_27": "Accessibility"
   },
   "top": {
-    "span_1": "Ada Ferrer · independent web & AI developer",
-    "span_2": "Base camp · 38.72° N, 9.14° W · Lisbon",
-    "span_3": "Booking from March",
-    "span_4": "I build it.",
-    "span_5": "Front-end and AI builds for design studios, when the concept is hard to ship.",
+    "span_1": "Muhammad Farel Al Ghozali · Linux & server infrastructure",
+    "span_2": "Base camp · Tangerang, ID · UTC+7",
+    "span_3": "Informatics Engineering · Sem. 5",
+    "span_4": "Systems & Linux.",
+    "span_5": "Linux environments, self-hosted servers, and container infrastructure built to stay reliable.",
     "p_6_html": "<span class=\"note--accent\">●</span> human · set by hand",
     "p_7_html": "<span class=\"note--accent\">◆</span> machine · generated · <span data-gen-tokens=\"\">21</span> tokens · <span data-gen-ms=\"\">1920</span> ms",
     "p_8_html": "<span class=\"note--accent\">▲</span> relief · move the pointer to lift the ground",
-    "p_9": "Turning difficult designs into fast, stable websites since 2011. These days the toolkit includes AI.",
-    "a_10_html": "Bring me the tricky part <span class=\"arrow\" aria-hidden=\"true\">→</span>",
+    "p_9": "Informatics Engineering student exploring AlmaLinux servers, Podman containers, and networking.",
+    "a_10_html": "Get in touch <span class=\"arrow\" aria-hidden=\"true\">→</span>",
     "a_11": "See the projects"
   },
   "work": {
