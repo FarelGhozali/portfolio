@@ -104,7 +104,7 @@
       var head = it.group === g ? "" : '<li class="note palette__group" role="presentation">' + (g = it.group) + "</li>";
       return head + '<li role="option" id="palette-opt-' + i + '" data-i="' + i + '"><span>' + esc(it.label) + '</span><span class="note">' + esc(it.hint) + "</span></li>";
     }).join("");
-    $(".palette__list", pal).innerHTML = html || '<li class="palette__empty note" role="presentation">Nothing found. Try “work” or “theme”.</li>';
+    $(".palette__list", pal).innerHTML = html || '<li class="palette__empty note" role="presentation">Nothing found. Try “projects” or “theme”.</li>';
     $("[data-palette-count]", pal).textContent = q ? palShown.length + " result" + (palShown.length === 1 ? "" : "s") : "";
     mark();
   }
@@ -335,7 +335,7 @@
   function workStage() {
     var ws = $("[data-work-stage]"); if (!ws) return;
     var items = $$("[data-ws-item]", ws), arts = items.map(function (i) { return $(".ws__art", i); });
-    var CURSOR = { angle: "next slide →", names: "rename ↻", relief: "lift the ground" };
+    var CURSOR = { angle: "next topology →", names: "inspect rule ↻", relief: "probe diff" };
     var setCursor = function (i, on) { var a = arts[i], c = CURSOR[items[i].dataset.wsItem]; if (a && c) { if (on) a.dataset.cursor = c; else delete a.dataset.cursor; } };
     $$("[data-ws-try]", ws).forEach(function (b) { b.hidden = false; });
     /* per-case interactions */
@@ -349,7 +349,7 @@
         art.addEventListener("pointerdown", function (e) { sx = e.clientX; });
         art.addEventListener("pointerup", function (e) { if (sx === null) return; var d = e.clientX - sx; sx = null; step(d > 30 ? -1 : 1); });
       } else if (kind === "names") {
-        var names = ["speckled-stoneware-mug-front.webp", "speckled-stoneware-mug-glaze-detail.webp", "speckled-stoneware-mug-on-table.webp"], ni = 0, f = $("[data-ws-f=name]", it);
+        var names = ["SSH brute-force · 14 failed attempts", "HTTP /wp-login flood · rule #04", "MySQL auth burst · alert triggered"], ni = 0, f = $("[data-ws-f=name]", it);
         var ren = function () { ni = (ni + 1) % names.length; if (f) { f.dataset.text = names[ni]; scramble(f, .45); } };
         if (btn) btn.addEventListener("click", ren); art.addEventListener("click", ren);
       } else if (kind === "relief") {
