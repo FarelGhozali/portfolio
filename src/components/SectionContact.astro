@@ -18,13 +18,13 @@ const privacyHtml = c.contact.p_22_html.replace(
       <p class="cta__lead lead" data-reveal="up">{c.contact.p_6}</p>
       <form class="fg" action="https://formgong.com/submit" method="POST" data-reveal="up">
         <input type="hidden" name="access_key" value={c.form.access_key}>
-        <input type="hidden" name="subject" value="New project brief">
+        <input type="hidden" name="subject" value="New portfolio inquiry">
         <div aria-hidden="true" class="hp"><label>{c.contact.text_7}<input name="botcheck" tabindex="-1" autocomplete="off"></label></div>
         <div class="fg-fields">
           <label class="fld"><span class="note">{c.contact.span_8}</span><input name="name" autocomplete="name" required></label>
           <label class="fld"><span class="note">{c.contact.span_9}</span><input name="email" type="email" autocomplete="email" required></label>
           <label class="fld"><span class="note">{c.contact.span_10}</span><input name="company" autocomplete="organization"></label>
-          <label class="fld"><span class="note">{c.contact.span_11}</span><select name="budget"><option>{c.contact.option_12}</option><option>{c.contact.option_13}</option><option>{c.contact.option_14}</option><option>{c.contact.option_15}</option><option>{c.contact.option_16}</option></select></label>
+          <label class="fld"><span class="note">{c.contact.span_11}</span><select name="inquiry_type"><option>{c.contact.option_12}</option><option>{c.contact.option_13}</option><option>{c.contact.option_14}</option><option>{c.contact.option_15}</option><option>{c.contact.option_16}</option></select></label>
           <label class="fld fld-wide"><span class="note">{c.contact.span_17}</span><textarea name="message" rows="4" required></textarea></label>
           <div class="fld-wide fg-row"><button class="btn" type="submit"><span data-label>{c.contact.span_18}</span> <span class="arrow" aria-hidden="true">→</span></button><p class="fg-status" data-status role="status" aria-live="polite"></p></div>
         </div>
