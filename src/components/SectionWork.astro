@@ -101,4 +101,26 @@ import { withBase } from "../utils/url";
       </article>
     </div>
 
+    <div class="work-archive">
+      <div class="section-head">
+        <h3 class="note note--ink">{c.work.archive_title}</h3>
+        <span class="note">{c.work.archive_subtitle}</span>
+      </div>
+      <ul class="posts">
+        {c.work.archive.map((item) => (
+          <li data-reveal="up">
+            <a
+              class="post grid-12"
+              href={item.url}
+              target={item.url.startsWith("http") ? "_blank" : undefined}
+              rel={item.url.startsWith("http") ? "noopener noreferrer" : undefined}
+            >
+              <span class="post__date note">{item.year}</span>
+              <span class="post__title h3">{item.title}</span>
+              <span class="post__pillar note">{item.stack}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
   </section>

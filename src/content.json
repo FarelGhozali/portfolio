@@ -100,7 +100,41 @@
     "p_29": "Desktop Utility · Systems & Tooling",
     "p_30": "Cross-platform desktop revision tracker for Word documents modeled on Git workflows. Parses underlying OOXML structures directly to diff, snapshot, and restore document revisions locally without cloud lock-in.",
     "a_31_html": "Discuss this build <span class=\"arrow\" aria-hidden=\"true\">→</span>",
-    "img_32_image": "img/work-3-1600.webp"
+    "img_32_image": "img/work-3-1600.webp",
+    "archive_title": "More builds & experiments",
+    "archive_subtitle": "Archive · 04 — 08",
+    "archive": [
+      {
+        "year": "2026",
+        "title": "Systemd Watchdog & Service Health-Check Daemon",
+        "stack": "Go · Linux · Systemd",
+        "url": "#contact"
+      },
+      {
+        "year": "2026",
+        "title": "Zero-Trust Ingress Gateway via Cloudflare Tunnel",
+        "stack": "Cloudflare · Nginx · Podman",
+        "url": "#contact"
+      },
+      {
+        "year": "2026",
+        "title": "Automated Rootless Backup & Snapshot Pipeline",
+        "stack": "Bash · Restic · Zstd",
+        "url": "#contact"
+      },
+      {
+        "year": "2025",
+        "title": "Local Network Telemetry & Resource Exporter",
+        "stack": "Go · SQLite · Linux",
+        "url": "#contact"
+      },
+      {
+        "year": "2025",
+        "title": "SELinux Policy Audit & Hardening Baseline",
+        "stack": "AlmaLinux · SELinux · Auditd",
+        "url": "#contact"
+      }
+    ]
   },
   "services": {
     "h2_1": "[03] Capabilities",
