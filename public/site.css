@@ -331,14 +331,20 @@ html:not(.fill-js) .service__link:hover .service__arrow,.service__link[data-hot]
 .step__body{max-width:30ch;color:var(--muted)}
 */
 
-/* notes */
-.posts{border-bottom:1px solid var(--line)}
-.posts li{border-top:1px solid var(--line)}
-.post{align-items:baseline;row-gap:.4rem;padding-block:1.6rem}
-.post__date{grid-column:1/span 2}
-.post__title{grid-column:3/span 7;transition:transform var(--dur-2) var(--ease-in-out),color var(--dur-1)}
-.post__pillar{grid-column:11/span 2;justify-self:end}
-.post:hover .post__title{color:var(--accent-text);transform:translateX(1rem)}
+/* notes (open 3-column editorial strip) */
+.notes__head{margin-bottom:clamp(2rem,4vw,3.5rem)}
+.notes__line{height:1px;background:var(--ink);transform-origin:0}
+.notes-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(1.5rem,3vw,3rem);row-gap:2.5rem}
+.note-card{position:relative}
+.note-card__link{display:flex;flex-direction:column;height:100%;padding-top:1.5rem;padding-bottom:.9rem;border-bottom:1px solid var(--line);transition:border-color var(--dur-1) var(--ease-out)}
+.note-card__dot{position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:99px;background:var(--accent)}
+.note-card__date{font-variant-numeric:tabular-nums}
+.note-card__title{font-size:var(--step-1);line-height:1.2;letter-spacing:-.02em;font-weight:500;margin:.75rem 0 2rem;transition:color var(--dur-1) var(--ease-out)}
+.note-card__foot{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-top:auto}
+.note-card__arrow{color:var(--muted);transition:transform var(--dur-1) var(--ease-out),color var(--dur-1) var(--ease-out)}
+.note-card__link:hover{border-bottom-color:var(--ink)}
+.note-card__link:hover .note-card__title,.note-card__link:hover .note-card__arrow{color:var(--accent-text)}
+.note-card__link:hover .note-card__arrow{transform:translateX(4px)}
 
 /* contact */
 .cta__title{max-width:11ch}
@@ -417,8 +423,9 @@ html:not(.fill-js) .service__link:hover .service__arrow,.service__link[data-hot]
   .archive__year{grid-column:2}
   .archive__arrow{grid-column:3;grid-row:1}
   .archive__title,.archive__stack{grid-column:1/-1;justify-self:start;text-align:left}
-  .post__date,.post__title{grid-column:1/-1}
-  .post__pillar{grid-column:1/-1;justify-self:start}
+  .notes__line,.note-card__dot{display:none}
+  .notes-grid{grid-template-columns:1fr;row-gap:0;border-top:1px solid var(--line)}
+  .note-card__link{padding-block:1.5rem}
   .cta__lead,.fg{grid-column:1/-1}
   .fg-fields{grid-template-columns:1fr}
   .footer-claim{grid-column:1/-1}

@@ -2,10 +2,11 @@
 import c from "../content.json";
 ---
 <section class="section wrap" id="notes" aria-labelledby="n-h">
-    <header class="section-head"><h2 class="note note--ink" id="n-h">{c.notes.h2_1}</h2><span class="note">{c.notes.span_2}</span></header>
-    <ul class="posts">
-      <li data-reveal="up"><a class="post grid-12" href="#notes"><span class="post__date note">{c.notes.span_3}</span><span class="post__title h3">{c.notes.span_4}</span><span class="post__pillar note">{c.notes.span_5}</span></a></li>
-      <li data-reveal="up"><a class="post grid-12" href="#notes"><span class="post__date note">{c.notes.span_6}</span><span class="post__title h3">{c.notes.span_7}</span><span class="post__pillar note">{c.notes.span_8}</span></a></li>
-      <li data-reveal="up"><a class="post grid-12" href="#notes"><span class="post__date note">{c.notes.span_9}</span><span class="post__title h3">{c.notes.span_10}</span><span class="post__pillar note">{c.notes.span_11}</span></a></li>
-    </ul>
-  </section>
+  <header class="section-head notes__head"><h2 class="note note--ink" id="n-h">{c.notes.h2_1}</h2><span class="note">{c.notes.span_2}</span></header>
+  <div class="notes__line" data-draw></div>
+  <ul class="notes-grid">
+    <li class="note-card" data-reveal="up"><a class="note-card__link" href="#notes"><span class="note-card__dot" aria-hidden="true"></span><span class="note note-card__date">{c.notes.span_3}</span><h3 class="note-card__title">{c.notes.span_4}</h3><span class="note-card__foot"><span class="note">{c.notes.span_5}</span><span class="note-card__arrow" aria-hidden="true">→</span></span></a></li>
+    <li class="note-card" data-reveal="up"><a class="note-card__link" href="#notes"><span class="note-card__dot" aria-hidden="true"></span><span class="note note-card__date">{c.notes.span_6}</span><h3 class="note-card__title">{c.notes.span_7}</h3><span class="note-card__foot"><span class="note">{c.notes.span_8}</span><span class="note-card__arrow" aria-hidden="true">→</span></span></a></li>
+    <li class="note-card" data-reveal="up"><a class="note-card__link" href="#notes"><span class="note-card__dot" aria-hidden="true"></span><span class="note note-card__date">{c.notes.span_9}</span><h3 class="note-card__title">{c.notes.span_10}</h3><span class="note-card__foot"><span class="note">{c.notes.span_11}</span><span class="note-card__arrow" aria-hidden="true">→</span></span></a></li>
+  </ul>
+</section>
