@@ -178,16 +178,28 @@
   },
   "notes": {
     "h2_1": "[04] Field notes",
-    "span_2": "Technical write-ups",
-    "span_3": "12 Nov 2026",
-    "span_4": "Migrating an on-demand bare-metal home server to AlmaLinux with Cockpit and Tailscale",
-    "span_5": "Linux & Infra",
-    "span_6": "04 Nov 2026",
-    "span_7": "Designing Forward Chaining rules and explanation logs for brute-force IDS analysis",
-    "span_8": "Security & AI",
-    "span_9": "18 Oct 2026",
-    "span_10": "Running rootless Podman Compose stacks cleanly on Fedora and RHEL-based hosts",
-    "span_11": "Containers"
+    "span_2": "All notes →",
+    "archive_url": "https://blog.farelghozali.dev/en/blog/",
+    "items": [
+      {
+        "date": "13 Dec 2026",
+        "title": "Fixing Broken Serena MCP After Upgrading Fedora 44 to 45 (Python 3.14 → 3.15)",
+        "category": "mcp",
+        "url": "https://blog.farelghozali.dev/en/blog/fixing-broken-serena-mcp-after-fedora-python-upgrade/"
+      },
+      {
+        "date": "09 Dec 2026",
+        "title": "Automating Nouveau ↔ NVIDIA Driver Switching on Fedora with Bash & Dracut",
+        "category": "fedora",
+        "url": "https://blog.farelghozali.dev/en/blog/automating-nouveau-nvidia-driver-switching-fedora-bash-dracut/"
+      },
+      {
+        "date": "09 Dec 2026",
+        "title": "Debugging RTX 4060 Suspend/Resume on Fedora Wayland",
+        "category": "fedora",
+        "url": "https://blog.farelghozali.dev/en/blog/debugging-nvidia-rtx-4060-suspend-resume-fedora-wayland/"
+      }
+    ]
   },
   "contact": {
     "span_1": "[05] Contact",
