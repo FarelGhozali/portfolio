@@ -289,7 +289,22 @@ svg [pathLength="1"]{stroke-dasharray:1 2}
 .lbl--lg{font-size:15px}
 .lbl--light{fill:#f4f4f0;fill-opacity:1}
 .ws__art .live{opacity:1}
+/* work archive ledger */
 .work-archive{margin-top:clamp(4rem,8vw,7rem)}
+.work-archive__head{border-top-color:var(--line);margin-bottom:clamp(1rem,2vw,1.5rem)}
+.archive{border-bottom:1px solid var(--line)}
+.archive li{border-top:1px solid var(--line)}
+.archive__row{align-items:baseline;row-gap:.35rem;padding-block:1.05rem;transition:background-color var(--dur-1) var(--ease-out)}
+.archive__n,.archive__year{font-variant-numeric:tabular-nums}
+.archive__n{grid-column:1/span 1}
+.archive__year{grid-column:2/span 1}
+.archive__title{grid-column:3/span 6;font-size:clamp(1.05rem,1rem + .3vw,1.25rem);font-weight:500;letter-spacing:-.02em;line-height:1.3;transition:transform var(--dur-1) var(--ease-out),color var(--dur-1) var(--ease-out)}
+.archive__stack{grid-column:9/span 3;justify-self:end;text-align:right}
+.archive__arrow{grid-column:12/span 1;justify-self:end;color:var(--muted);transition:transform var(--dur-1) var(--ease-out),color var(--dur-1) var(--ease-out)}
+.archive__row:hover{background:color-mix(in oklab,var(--ink) 3.5%,transparent)}
+.archive__row:hover .archive__n,.archive__row:hover .archive__title,.archive__row:hover .archive__arrow{color:var(--accent-text)}
+.archive__row:hover .archive__title{transform:translateX(.25rem)}
+.archive__row:hover .archive__arrow{transform:translateX(.25rem)}
 
 /* services */
 .services{position:relative;isolation:isolate;border-bottom:1px solid var(--line)}
@@ -397,6 +412,11 @@ html:not(.fill-js) .service__link:hover .service__arrow,.service__link[data-hot]
   .step:last-child::before{height:0;bottom:auto}
   .step__dot{top:var(--mark-y);transform:translateY(-50%)}
   */
+  .archive__row{grid-template-columns:auto 1fr auto;gap:.25rem .75rem}
+  .archive__n{grid-column:1}
+  .archive__year{grid-column:2}
+  .archive__arrow{grid-column:3;grid-row:1}
+  .archive__title,.archive__stack{grid-column:1/-1;justify-self:start;text-align:left}
   .post__date,.post__title{grid-column:1/-1}
   .post__pillar{grid-column:1/-1;justify-self:start}
   .cta__lead,.fg{grid-column:1/-1}
