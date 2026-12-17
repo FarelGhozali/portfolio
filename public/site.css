@@ -70,7 +70,7 @@ p{text-wrap:pretty}
 body::before,body::after{content:"";position:fixed;top:0;bottom:0;width:1px;background:var(--line);pointer-events:none;z-index:1}
 body::before{left:calc(var(--gutter)/2)}
 body::after{right:calc(var(--gutter)/2)}
-.section{padding-top:var(--section);position:relative}
+.section{margin-top:var(--section);position:relative}
 .note{font-family:var(--font-mono);font-size:.72rem;line-height:1.4;letter-spacing:.02em;text-transform:uppercase;color:var(--muted);font-weight:400}
 .note--ink{color:var(--ink)}
 .note--accent{color:var(--accent-text)}
