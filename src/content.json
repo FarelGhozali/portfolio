@@ -20,7 +20,7 @@
     "span_9": "Capabilities",
     "span_10": "04",
     "span_11": "Workflow",
-    "span_12": "05",
+    "span_12": "04",
     "span_13": "Notes",
     "button_14": "⌘K",
     "button_15": "Menu",
@@ -177,7 +177,7 @@
     "p_15": "Write concise runbooks, architecture notes, and reproducible manifests for future maintenance."
   },
   "notes": {
-    "h2_1": "[05] Field notes",
+    "h2_1": "[04] Field notes",
     "span_2": "Technical write-ups",
     "span_3": "12 Nov 2026",
     "span_4": "Migrating an on-demand bare-metal home server to AlmaLinux with Cockpit and Tailscale",
@@ -190,7 +190,7 @@
     "span_11": "Containers"
   },
   "contact": {
-    "span_1": "[06] Contact",
+    "span_1": "[05] Contact",
     "span_2": "Reply within one working day",
     "h2_3": "Let's connect on infrastructure & roles.",
     "a_4_html": "Send a message <span class=\"arrow\" aria-hidden=\"true\">↓</span>",
