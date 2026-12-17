@@ -332,7 +332,11 @@ html:not(.fill-js) .service__link:hover .service__arrow,.service__link[data-hot]
 */
 
 /* notes (open 3-column editorial strip) */
-.notes__head{margin-bottom:clamp(2rem,4vw,3.5rem)}
+.notes__head{flex-wrap:wrap;row-gap:.4rem;margin-bottom:clamp(2rem,4vw,3.5rem)}
+.notes__lead{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:1rem;row-gap:.2rem}
+.notes__archive{white-space:nowrap}
+.notes__ext{display:inline-block;transition:transform var(--dur-1) var(--ease-out)}
+.notes__archive:hover .notes__ext{transform:translate(2px,-2px)}
 .notes__line{height:1px;background:var(--ink);transform-origin:0}
 .notes-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(1.5rem,3vw,3rem);row-gap:2.5rem}
 .note-card{position:relative}
@@ -344,7 +348,7 @@ html:not(.fill-js) .service__link:hover .service__arrow,.service__link[data-hot]
 .note-card__arrow{color:var(--muted);transition:transform var(--dur-1) var(--ease-out),color var(--dur-1) var(--ease-out)}
 .note-card__link:hover{border-bottom-color:var(--ink)}
 .note-card__link:hover .note-card__title,.note-card__link:hover .note-card__arrow{color:var(--accent-text)}
-.note-card__link:hover .note-card__arrow{transform:translateX(4px)}
+.note-card__link:hover .note-card__arrow{transform:translate(3px,-3px)}
 
 /* contact */
 .cta__title{max-width:11ch}

@@ -78,8 +78,11 @@ const notes = await fetchLatestNotes(3);
 ---
 <section class="section wrap" id="notes" aria-labelledby="n-h">
   <header class="section-head notes__head">
-    <h2 class="note note--ink" id="n-h">{c.notes.h2_1}</h2>
-    <a class="note link" href={c.notes.archive_url} target="_blank" rel="noopener noreferrer">{c.notes.span_2}</a>
+    <div class="notes__lead">
+      <h2 class="note note--ink" id="n-h">{c.notes.h2_1}</h2>
+      <span class="note">{c.notes.subtitle}</span>
+    </div>
+    <a class="note link notes__archive" href={c.notes.archive_url} target="_blank" rel="noopener noreferrer">{c.notes.span_2} <span class="notes__ext" aria-hidden="true">↗</span><span class="sr-only"> on blog.farelghozali.dev (opens in a new tab)</span></a>
   </header>
   <div class="notes__line" data-draw></div>
   <ul class="notes-grid">
@@ -91,8 +94,9 @@ const notes = await fetchLatestNotes(3);
           <h3 class="note-card__title">{item.title}</h3>
           <span class="note-card__foot">
             <span class="note">{item.category}</span>
-            <span class="note-card__arrow" aria-hidden="true">→</span>
+            <span class="note-card__arrow" aria-hidden="true">↗</span>
           </span>
+          <span class="sr-only"> (opens on blog.farelghozali.dev in a new tab)</span>
         </a>
       </li>
     ))}
