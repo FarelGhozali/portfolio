@@ -1,12 +1,100 @@
 ---
 import c from "../content.json";
+
+interface NoteItem {
+  date: string;
+  title: string;
+  category: string;
+  url: string;
+}
+
+const BLOG_ORIGIN = "https://blog.farelghozali.dev";
+const RSS_URL = `${BLOG_ORIGIN}/en/rss.xml`;
+
+function decodeXmlEntities(str: string): string {
+  return str
+    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;|&#39;/g, "'");
+}
+
+function extractTag(block: string, tag: string): string {
+  const match = block.match(new RegExp(`<${tag}(?:\s[^>]*)?>([\s\S]*?)</${tag}>`, "i"));
+  return match ? decodeXmlEntities(match[1].trim()) : "";
+}
+
+function formatDate(raw: string): string {
+  const d = new Date(raw);
+  if (Number.isNaN(d.getTime())) return raw;
+  return d.toLocaleDateString("en-GB", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+async function fetchLatestNotes(limit = 3): Promise<NoteItem[]> {
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 5000);
+    const res = await fetch(RSS_URL, {
+      signal: controller.signal,
+      headers: { Accept: "application/rss+xml, application/xml, text/xml" },
+    });
+    clearTimeout(timer);
+    if (!res.ok) return c.notes.items;
+
+    const xml = await res.text();
+    const itemBlocks = xml.match(/<item>([\s\S]*?)<\/item>/gi) ?? [];
+    const parsed: NoteItem[] = [];
+
+    for (const block of itemBlocks) {
+      if (parsed.length >= limit) break;
+      const title = extractTag(block, "title");
+      const url = extractTag(block, "link");
+      const pubDate = extractTag(block, "pubDate");
+      const category = extractTag(block, "category") || "Blog · EN";
+
+      if (!title || !url || !url.startsWith(`${BLOG_ORIGIN}/`)) continue;
+      parsed.push({
+        date: formatDate(pubDate),
+        title,
+        category,
+        url,
+      });
+    }
+
+    return parsed.length > 0 ? parsed : c.notes.items;
+  } catch {
+    return c.notes.items;
+  }
+}
+
+const notes = await fetchLatestNotes(3);
 ---
 <section class="section wrap" id="notes" aria-labelledby="n-h">
-  <header class="section-head notes__head"><h2 class="note note--ink" id="n-h">{c.notes.h2_1}</h2><span class="note">{c.notes.span_2}</span></header>
+  <header class="section-head notes__head">
+    <h2 class="note note--ink" id="n-h">{c.notes.h2_1}</h2>
+    <a class="note link" href={c.notes.archive_url} target="_blank" rel="noopener noreferrer">{c.notes.span_2}</a>
+  </header>
   <div class="notes__line" data-draw></div>
   <ul class="notes-grid">
-    <li class="note-card" data-reveal="up"><a class="note-card__link" href="#notes"><span class="note-card__dot" aria-hidden="true"></span><span class="note note-card__date">{c.notes.span_3}</span><h3 class="note-card__title">{c.notes.span_4}</h3><span class="note-card__foot"><span class="note">{c.notes.span_5}</span><span class="note-card__arrow" aria-hidden="true">→</span></span></a></li>
-    <li class="note-card" data-reveal="up"><a class="note-card__link" href="#notes"><span class="note-card__dot" aria-hidden="true"></span><span class="note note-card__date">{c.notes.span_6}</span><h3 class="note-card__title">{c.notes.span_7}</h3><span class="note-card__foot"><span class="note">{c.notes.span_8}</span><span class="note-card__arrow" aria-hidden="true">→</span></span></a></li>
-    <li class="note-card" data-reveal="up"><a class="note-card__link" href="#notes"><span class="note-card__dot" aria-hidden="true"></span><span class="note note-card__date">{c.notes.span_9}</span><h3 class="note-card__title">{c.notes.span_10}</h3><span class="note-card__foot"><span class="note">{c.notes.span_11}</span><span class="note-card__arrow" aria-hidden="true">→</span></span></a></li>
+    {notes.map((item) => (
+      <li class="note-card" data-reveal="up">
+        <a class="note-card__link" href={item.url} target="_blank" rel="noopener noreferrer">
+          <span class="note-card__dot" aria-hidden="true"></span>
+          <span class="note note-card__date">{item.date}</span>
+          <h3 class="note-card__title">{item.title}</h3>
+          <span class="note-card__foot">
+            <span class="note">{item.category}</span>
+            <span class="note-card__arrow" aria-hidden="true">→</span>
+          </span>
+        </a>
+      </li>
+    ))}
   </ul>
 </section>
