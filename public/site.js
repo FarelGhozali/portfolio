@@ -168,7 +168,7 @@
 
   if (!root.dataset.preloaded) { try { sessionStorage.setItem("ct-preloaded", "1"); } catch (e) {} }
 
-  formInit();
+  copyInit();
 
   var G = window.gsap, ST = window.ScrollTrigger, Split = window.SplitText;
   if (!G || !ST || reduce) { root.classList.add("motion-ready"); return; }
@@ -466,25 +466,30 @@
     }
   });
 
-  /* ---------- Formgong form: success only when the server answers success: true ---------- */
-  function formInit() {
-    $$("form.fg").forEach(function (form) {
-      var send = $("button[type=submit]", form), label = $("[data-label]", form), status = $("[data-status]", form), text = label ? label.textContent : "";
-      form.addEventListener("submit", function (e) {
-        e.preventDefault();
-        send.disabled = true; if (label) label.textContent = "Sending…"; status.textContent = ""; status.classList.remove("err");
-        var first = ((form.elements.namedItem("name") || {}).value || "").trim().split(/\s+/)[0];
-        fetch(form.action, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(form) })
-          .then(function (r) { return r.json().catch(function () { return null; }); })
-          .then(function (res) {
-            if (res && res.success === true) { var nm = $("[data-name]", form); if (nm) nm.textContent = first || "there"; form.reset(); form.classList.add("is-sent"); var s = $(".fg-sent", form); if (s) s.focus(); }
-            else { status.textContent = (res && res.message) || "Could not send. Please try again."; status.classList.add("err"); }
-          })
-          .catch(function () { status.textContent = "Could not send. Check your connection and try again."; status.classList.add("err"); })
-          .finally(function () { send.disabled = false; if (label) label.textContent = text; });
+  /* ---------- Copy-to-clipboard actions (direct contact) ---------- */
+  function copyInit() {
+    $$("[data-copy]").forEach(function (btn) {
+      var label = $("[data-copy-label]", btn), base = label ? label.textContent : "", done = btn.getAttribute("data-copy-done") || "Copied";
+      var status = btn.parentElement && $("[data-copy-status]", btn.parentElement), timer = 0;
+      function finish(ok, val) {
+        if (label) label.textContent = ok ? done : base;
+        if (status) status.textContent = ok ? "Copied " + val + " to clipboard." : "Copy failed — use " + val;
+        clearTimeout(timer);
+        timer = setTimeout(function () { if (label) label.textContent = base; if (status) status.textContent = ""; }, 2200);
+      }
+      btn.addEventListener("click", function () {
+        var val = btn.getAttribute("data-copy") || "";
+        if (!val) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(val).then(function () { finish(true, val); }).catch(function () { finish(false, val); });
+        } else {
+          var ta = doc.createElement("textarea");
+          ta.value = val; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+          doc.body.appendChild(ta); ta.select();
+          var ok = false; try { ok = doc.execCommand("copy"); } catch (e) {}
+          doc.body.removeChild(ta); finish(ok, val);
+        }
       });
-      var again = $("[data-again]", form);
-      if (again) again.addEventListener("click", function () { form.classList.remove("is-sent"); form.elements.namedItem("name").focus(); });
     });
   }
 })();
