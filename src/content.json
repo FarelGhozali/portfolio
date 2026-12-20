@@ -5,9 +5,6 @@
     "title": "Muhammad Farel Al Ghozali — Linux & Server Infrastructure",
     "description": "Informatics Engineering student focused on Linux systems, self-hosted server infrastructure, containers, and reliable network setups."
   },
-  "form": {
-    "access_key": "fk_your_access_key"
-  },
   "header": {
     "a_1": "Skip to content",
     "span_2": "Initializing shell",
@@ -38,7 +35,7 @@
     "a_9_html": "GitHub <span class=\"arrow\" aria-hidden=\"true\">↗</span>",
     "a_10": "Sitemap",
     "p_11": "Contact",
-    "a_12": "Contact form",
+    "a_12": "Direct contact",
     "a_13": "contact@farelghozali.dev",
     "p_14": "Stay live.",
     "dt_15": "Cookies",
@@ -206,26 +203,32 @@
     "span_1": "[05] Contact",
     "span_2": "Reply within one working day",
     "h2_3": "Let's connect on infrastructure & roles.",
-    "a_4_html": "Send a message <span class=\"arrow\" aria-hidden=\"true\">↓</span>",
-    "a_5": "Or write to contact@farelghozali.dev",
-    "p_6": "Reach out regarding entry-level roles or internships in IT Support, Linux Administration, System Operations, or open-source collaboration.",
-    "text_7": "Leave this field empty",
-    "span_8": "Name",
-    "span_9": "Email",
-    "span_10": "Company or team (optional)",
-    "span_11": "Inquiry type",
-    "option_12": "Internship / Entry-Level Role",
-    "option_13": "Linux & Infrastructure Collaboration",
-    "option_14": "Open-Source / Academic",
-    "option_15": "General Inquiry",
-    "option_16": "Other",
-    "span_17": "Message",
-    "span_18": "Send message",
-    "p_19_html": "Thanks, <span data-name=\"\">there</span>.",
-    "p_20": "Your message is in. I will reply within one working day.",
-    "button_21": "Send another",
-    "p_22_html": "I use your details only to reply to you. <a class=\"link link--inline\" href=\"/privacy/\">Privacy policy</a>",
-    "p_23_html": "Forms by <a class=\"link link--inline\" href=\"https://formgong.com\" rel=\"noopener\">Formgong</a>"
+    "email": "contact@farelghozali.dev",
+    "primary_cta_html": "Email contact@farelghozali.dev <span class=\"arrow\" aria-hidden=\"true\">→</span>",
+    "copy_label": "Copy email",
+    "copied_label": "Copied",
+    "lead": "Reach out regarding entry-level roles or internships in IT Support, Linux Administration, System Operations, or open-source collaboration.",
+    "meta": "Tangerang, ID (UTC+7) · Direct email only — no third-party form handlers.",
+    "channels": [
+      {
+        "label": "Email",
+        "value": "contact@farelghozali.dev",
+        "href": "mailto:contact@farelghozali.dev",
+        "external": false
+      },
+      {
+        "label": "GitHub",
+        "value": "github.com/FarelGhozali",
+        "href": "https://github.com/FarelGhozali",
+        "external": true
+      },
+      {
+        "label": "Blog",
+        "value": "blog.farelghozali.dev",
+        "href": "https://blog.farelghozali.dev/en/blog/",
+        "external": true
+      }
+    ]
   },
   "approach": {
     "span_1": "[01] Approach",
