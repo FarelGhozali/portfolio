@@ -59,8 +59,8 @@
   function go(a) {
     return function () {
       pal.close();
-      var same = a.hash && a.pathname === location.pathname, t = same && doc.getElementById(decodeURIComponent(a.hash.slice(1)));
-      if (!t) { location.href = a.href; return; }
+      var same = a.origin === location.origin && a.hash && a.pathname === location.pathname, t = same && doc.getElementById(decodeURIComponent(a.hash.slice(1)));
+      if (!t) { if (a.target === "_blank") window.open(a.href, "_blank", "noopener,noreferrer"); else location.href = a.href; return; }
       if (window.__lenis) window.__lenis.scrollTo(t); else t.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
     };
   }
@@ -75,7 +75,8 @@
     var seen = {};
     $$(".nav a[href], [data-palette-link]").forEach(function (a) {
       if (seen[a.href]) return; seen[a.href] = 1;
-      palItems.push({ group: "Go to", label: (a.querySelector(".nav__label, .wp-block-navigation-item__label") || a).textContent.trim(), hint: a.hash || a.pathname, run: go(a) });
+      var ext = a.origin !== location.origin;
+      palItems.push({ group: "Go to", label: (a.querySelector(".nav__label, .wp-block-navigation-item__label") || a).textContent.trim(), hint: ext ? a.host + " ↗" : (a.hash || a.pathname), run: go(a) });
     });
     var ct = doc.getElementById("contact");
     if (ct && !$$(".nav a[href]").some(function (a) { return a.hash === "#contact"; })) { var fake = doc.createElement("a"); fake.href = "#contact"; palItems.push({ group: "Go to", label: "Contact", hint: "#contact", run: go(fake) }); }

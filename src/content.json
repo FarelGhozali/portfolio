@@ -3,7 +3,8 @@
     "name": "Farel Ghozali",
     "lang": "en",
     "title": "Muhammad Farel Al Ghozali — Linux & Server Infrastructure",
-    "description": "Informatics Engineering student focused on Linux systems, self-hosted server infrastructure, containers, and reliable network setups."
+    "description": "Informatics Engineering student focused on Linux systems, self-hosted server infrastructure, containers, and reliable network setups.",
+    "blog_url": "https://blog.farelghozali.dev/en/blog/"
   },
   "header": {
     "a_1": "Skip to content",
