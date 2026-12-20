@@ -1,6 +1,7 @@
 ---
 import c from "../content.json";
 import { withBase } from "../utils/url";
+import GridOverlay from "../components/GridOverlay.astro";
 
 const canonicalUrl = new URL(
   Astro.url.pathname,
@@ -21,6 +22,7 @@ const canonicalUrl = new URL(
 </head>
 <body>
 <slot />
+<GridOverlay />
 <script is:inline src={withBase("/site.js")} defer></script>
 </body>
 </html>
