@@ -384,7 +384,7 @@ html:not(.fill-js) .service__link:hover .service__arrow,.service__link[data-hot]
 .tb__cells>div{display:flex;flex-direction:column;gap:.35rem;padding:.7rem 1rem .8rem}
 .tb__cells>div+div{border-left:1px solid var(--line-strong)}
 .tb dt{color:var(--muted)}
-.tb__val{font-size:1.9rem;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.tb__val{font-size:clamp(1.35rem,1.15rem + 1vw,1.9rem);line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
 .tb__cap{display:flex;justify-content:space-between;gap:2rem;padding:.5rem 1rem;border-top:1px solid var(--line-strong);color:var(--muted)}
 .tb__link{color:var(--accent-text)}
 .tb__link::after{content:"";position:absolute;inset:0}

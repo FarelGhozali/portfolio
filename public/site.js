@@ -152,20 +152,6 @@
     (function tick(now) { var t = Math.min(1, (now - t0) / 1100); pc.textContent = Math.round(io(t) * 100) + "%"; if (t < 1) requestAnimationFrame(tick); })(t0);
   }
 
-  /* ---------- footer title block: 9 → 0 as each cell enters ---------- */
-  function tbCount() {
-    if (!("IntersectionObserver" in window)) return;
-    $$(".tb__val").forEach(function (v, i) {
-      var span = $("span", v) || v, end = span.textContent, done = false;
-      new IntersectionObserver(function (es, ob) {
-        if (!es[0].isIntersecting || done) return; done = true; ob.disconnect();
-        var n = 9, step = function () { span.textContent = String(n); if (n-- > +end) setTimeout(step, 70); };
-        setTimeout(step, i * 150);
-      }, { threshold: 1 }).observe(v);
-    });
-  }
-  if (!reduce) tbCount();
-
   if (!root.dataset.preloaded) { try { sessionStorage.setItem("ct-preloaded", "1"); } catch (e) {} }
 
   copyInit();
