@@ -101,28 +101,92 @@ import { withBase } from "../utils/url";
       </article>
     </div>
 
-    <div class="work-archive">
+    <div class="work-archive" data-archive>
       <div class="section-head work-archive__head">
         <h3 class="note note--ink">{c.work.archive_title}</h3>
         <span class="note">{c.work.archive_subtitle}</span>
       </div>
       <ul class="archive">
-        {c.work.archive.map((item, i) => (
-          <li data-reveal="up">
-            <a
-              class="archive__row grid-12"
-              href={item.url}
-              target={item.url.startsWith("http") ? "_blank" : undefined}
-              rel={item.url.startsWith("http") ? "noopener noreferrer" : undefined}
-            >
-              <span class="archive__n note">{String(i + 4).padStart(2, "0")}</span>
-              <span class="archive__year note">{item.year}</span>
-              <span class="archive__title">{item.title}</span>
-              <span class="archive__stack note">{item.stack}</span>
-              <span class="archive__arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-        ))}
+        {c.work.archive.map((item, i) => {
+          const num = String(i + 4).padStart(2, "0");
+          const triggerId = `archive-trigger-${num}`;
+          const panelId = `archive-panel-${num}`;
+          return (
+            <li class="archive__item" data-archive-item data-reveal="up">
+              <button
+                type="button"
+                class="archive__row grid-12"
+                id={triggerId}
+                aria-expanded="false"
+                aria-controls={panelId}
+                data-archive-trigger
+                data-cursor="inspect"
+              >
+                <span class="archive__n note">{num}</span>
+                <span class="archive__year note">{item.year}</span>
+                <span class="archive__title">{item.title}</span>
+                <span class="archive__stack note">{item.stack}</span>
+                <span class="archive__toggle" aria-hidden="true"></span>
+              </button>
+              <div
+                class="archive__panel"
+                id={panelId}
+                role="region"
+                aria-labelledby={triggerId}
+                data-archive-panel
+                inert
+              >
+                <div class="archive__panel-inner">
+                  <div class="archive__body grid-12">
+                    <div class="archive__detail">
+                      <p class="archive__summary">{item.summary}</p>
+                      {item.highlights && item.highlights.length > 0 && (
+                        <ul class="archive__highlights">
+                          {item.highlights.map((point) => (
+                            <li>{point}</li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                    <div class="archive__side">
+                      <dl class="archive__specs">
+                        <div class="archive__spec">
+                          <dt class="note">Scope</dt>
+                          <dd class="note note--ink">{item.scope}</dd>
+                        </div>
+                        <div class="archive__spec">
+                          <dt class="note">Status</dt>
+                          <dd class="note note--ink">{item.status}</dd>
+                        </div>
+                      </dl>
+                      {item.links && item.links.length > 0 && (
+                        <div class="archive__actions">
+                          {item.links.map((link) => {
+                            const external = link.url.startsWith("http");
+                            return (
+                              <a
+                                class="archive__action link"
+                                href={link.url}
+                                target={external ? "_blank" : undefined}
+                                rel={external ? "noopener noreferrer" : undefined}
+                              >
+                                {link.label}
+                                <span class="archive__action-arrow" aria-hidden="true">
+                                  {external ? "↗" : "→"}
+                                </span>
+                                {external && <span class="sr-only"> (opens in a new tab)</span>}
+                              </a>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+          );
+        })}
       </ul>
     </div>
   </section>

@@ -105,31 +105,76 @@
         "year": "2026",
         "title": "Systemd Watchdog & Service Health-Check Daemon",
         "stack": "Go · Linux · Systemd",
-        "url": "#contact"
+        "scope": "Daemon · Reliability",
+        "status": "Home Lab",
+        "summary": "Lightweight Go watchdog daemon monitoring critical systemd units via sd_notify and local Unix sockets, recovering stalled services with exponential backoff and structured journald logs.",
+        "highlights": [
+          "Single static binary under 6 MB with zero external runtime dependencies",
+          "Detects restart loops early and isolates flapping units before cascading failure"
+        ],
+        "links": [
+          { "label": "Discuss this build", "url": "#contact" }
+        ]
       },
       {
         "year": "2026",
         "title": "Zero-Trust Ingress Gateway via Cloudflare Tunnel",
         "stack": "Cloudflare · Nginx · Podman",
-        "url": "#contact"
+        "scope": "Ingress · Edge Ops",
+        "status": "Self-Hosted",
+        "summary": "Outbound-only reverse proxy stack exposing selected internal services without opening inbound firewall ports or relying on a static residential IP.",
+        "highlights": [
+          "Runs cloudflared and Nginx inside rootless Podman pods with least-privilege network isolation",
+          "Enforces per-host routing rules, TLS termination, and request header sanitization"
+        ],
+        "links": [
+          { "label": "Discuss this build", "url": "#contact" }
+        ]
       },
       {
         "year": "2026",
         "title": "Automated Rootless Backup & Snapshot Pipeline",
         "stack": "Bash · Restic · Zstd",
-        "url": "#contact"
+        "scope": "Backup · Automation",
+        "status": "Home Lab",
+        "summary": "Scheduled systemd-timer backup pipeline creating deduplicated, encrypted snapshots of container volumes and config trees with automated integrity verification.",
+        "highlights": [
+          "Pre-backup hooks dump SQLite and database state cleanly before snapshot capture",
+          "Retention pruning and weekly restore dry-runs logged straight to systemd journal"
+        ],
+        "links": [
+          { "label": "Discuss this build", "url": "#contact" }
+        ]
       },
       {
         "year": "2025",
         "title": "Local Network Telemetry & Resource Exporter",
         "stack": "Go · SQLite · Linux",
-        "url": "#contact"
+        "scope": "Observability · CLI",
+        "status": "Prototype",
+        "summary": "Minimal host telemetry collector reading /proc metrics and socket latency into an embedded SQLite ring buffer without the RAM overhead of a full monitoring stack.",
+        "highlights": [
+          "Designed for constrained bare-metal nodes with sub-15 MB resident memory footprint",
+          "Exports concise CLI summaries and JSON snapshots for quick incident triage"
+        ],
+        "links": [
+          { "label": "Discuss this build", "url": "#contact" }
+        ]
       },
       {
         "year": "2025",
         "title": "SELinux Policy Audit & Hardening Baseline",
         "stack": "AlmaLinux · SELinux · Auditd",
-        "url": "#contact"
+        "scope": "Hardening · Security",
+        "status": "Runbook",
+        "summary": "Repeatable hardening baseline and auditd inspection workflow for RHEL-compatible servers running enforcing SELinux alongside rootless container workloads.",
+        "highlights": [
+          "Documents safe boolean toggles and custom policy modules instead of disabling SELinux",
+          "Includes automated post-provision checks for SSH, firewalld zones, and file contexts"
+        ],
+        "links": [
+          { "label": "Discuss this build", "url": "#contact" }
+        ]
       }
     ]
   },
