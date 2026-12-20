@@ -50,7 +50,7 @@
   function themeColor() { var m = $("meta[name=theme-color]"); if (m) m.setAttribute("content", getComputedStyle(root).getPropertyValue("--bg").trim()); }
   function toggleTheme() { var t = root.dataset.theme === "dark" ? "light" : "dark"; root.dataset.theme = t; store.set("ct-theme", t); themeColor(); }
   function nextAccent() { var a = ACCENTS[(ACCENTS.indexOf(root.dataset.accent || "blue") + 1) % ACCENTS.length]; root.dataset.accent = a; store.set("ct-accent", a); }
-  function toggleGrid() { root.dataset.grid = root.dataset.grid === "on" ? "off" : "on"; }
+  function toggleGrid() { if (doc.querySelector("[data-grid-overlay]")) doc.dispatchEvent(new CustomEvent("contour:grid-toggle")); else root.dataset.grid = root.dataset.grid === "on" ? "off" : "on"; }
   themeColor();
 
   /* ---------- command palette (it is also the phone menu) ---------- */
@@ -81,7 +81,7 @@
     if (ct && !$$(".nav a[href]").some(function (a) { return a.hash === "#contact"; })) { var fake = doc.createElement("a"); fake.href = "#contact"; palItems.push({ group: "Go to", label: "Contact", hint: "#contact", run: go(fake) }); }
     palItems.push({ group: "Do", label: "Toggle light / dark", hint: "theme", run: toggleTheme });
     palItems.push({ group: "Do", label: "Next accent colour", hint: "accent", run: nextAccent });
-    palItems.push({ group: "Do", label: "Show the grid", hint: "G", run: function () { toggleGrid(); pal.close(); } });
+    palItems.push({ group: "Do", label: "Show the grid", hint: "G", run: function () { pal.close(); toggleGrid(); } });
     if (EMAIL) palItems.push({ group: "Do", label: "Copy email address", hint: EMAIL, run: function () { if (navigator.clipboard) navigator.clipboard.writeText(EMAIL); pal.close(); } });
     var input = $("input", pal);
     input.addEventListener("input", function () { palSel = 0; filter(input.value); });
@@ -123,12 +123,10 @@
   doc.addEventListener("click", function (e) {
     var t = e.target.closest("[data-action]"); if (!t) return;
     var a = t.dataset.action;
-    if (a === "theme") toggleTheme(); else if (a === "accent") nextAccent(); else if (a === "palette") openPalette(); else if (a === "grid") toggleGrid();
+    if (a === "theme") toggleTheme(); else if (a === "accent") nextAccent(); else if (a === "palette") openPalette();
   });
   doc.addEventListener("keydown", function (e) {
-    var tag = (e.target.tagName || "");
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openPalette(); return; }
-    if (!e.metaKey && !e.ctrlKey && e.code === "KeyG" && tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT") { e.preventDefault(); toggleGrid(); }
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openPalette(); }
   });
 
   /* ---------- header: compact band, ruler draw, progress tag ---------- */
