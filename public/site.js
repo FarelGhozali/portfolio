@@ -155,6 +155,7 @@
   if (!root.dataset.preloaded) { try { sessionStorage.setItem("ct-preloaded", "1"); } catch (e) {} }
 
   copyInit();
+  archiveInit();
 
   var G = window.gsap, ST = window.ScrollTrigger, Split = window.SplitText;
   if (!G || !ST || reduce) { root.classList.add("motion-ready"); return; }
@@ -451,6 +452,71 @@
       intro.eventCallback("onComplete", start);
     }
   });
+
+  /* ---------- Inline expandable archive ledger (accordion) ---------- */
+  function archiveInit() {
+    $$("[data-archive]").forEach(function (wrap) {
+      var items = $$("[data-archive-item]", wrap);
+      var triggers = items.map(function (it) { return $("[data-archive-trigger]", it); });
+      var refreshTimer = 0;
+
+      function syncScroll() {
+        clearTimeout(refreshTimer);
+        if (window.__lenis && window.__lenis.resize) window.__lenis.resize();
+        if (window.ScrollTrigger && window.ScrollTrigger.refresh) window.ScrollTrigger.refresh();
+      }
+
+      function setOpen(item, open) {
+        var btn = $("[data-archive-trigger]", item);
+        var panel = $("[data-archive-panel]", item);
+        if (!btn || !panel) return;
+        item.toggleAttribute("data-open", open);
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        btn.dataset.cursor = open ? "collapse" : "inspect";
+        if (open) panel.removeAttribute("inert"); else panel.setAttribute("inert", "");
+        var cursorLabel = $(".cursor__label");
+        if (cursorLabel && btn.matches(":hover")) cursorLabel.textContent = btn.dataset.cursor;
+      }
+
+      items.forEach(function (item, idx) {
+        var btn = triggers[idx];
+        var panel = $("[data-archive-panel]", item);
+        if (!btn || !panel) return;
+
+        panel.addEventListener("transitionend", function (e) {
+          if (e.target === panel && e.propertyName === "grid-template-rows") syncScroll();
+        });
+
+        btn.addEventListener("click", function () {
+          var willOpen = !item.hasAttribute("data-open");
+          items.forEach(function (other) {
+            if (other !== item && other.hasAttribute("data-open")) setOpen(other, false);
+          });
+          setOpen(item, willOpen);
+          clearTimeout(refreshTimer);
+          refreshTimer = setTimeout(syncScroll, reduce ? 20 : 440);
+        });
+
+        btn.addEventListener("keydown", function (e) {
+          var next = -1;
+          if (e.key === "ArrowDown") next = (idx + 1) % triggers.length;
+          else if (e.key === "ArrowUp") next = (idx - 1 + triggers.length) % triggers.length;
+          else if (e.key === "Home") next = 0;
+          else if (e.key === "End") next = triggers.length - 1;
+          else if (e.key === "Escape" && item.hasAttribute("data-open")) {
+            setOpen(item, false);
+            clearTimeout(refreshTimer);
+            refreshTimer = setTimeout(syncScroll, reduce ? 20 : 440);
+            return;
+          }
+          if (next >= 0 && triggers[next]) {
+            e.preventDefault();
+            triggers[next].focus();
+          }
+        });
+      });
+    });
+  }
 
   /* ---------- Copy-to-clipboard actions (direct contact) ---------- */
   function copyInit() {
