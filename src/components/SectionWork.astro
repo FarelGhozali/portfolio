@@ -1,6 +1,31 @@
 ---
 import c from "../content.json";
 import { withBase } from "../utils/url";
+
+interface ArchiveItem {
+  year: string;
+  title: string;
+  stack: string;
+  scope: string;
+  status: string;
+  ongoing?: boolean | string;
+  summary: string;
+  highlights?: string[];
+  links?: { label: string; url: string }[];
+}
+
+function resolveOngoingLabel(value: boolean | string | undefined): string {
+  if (value === true) return "Ongoing";
+  if (typeof value === "string") return value.trim();
+  return "";
+}
+
+const featuredOngoing = [
+  resolveOngoingLabel(c.work.ongoing_1),
+  resolveOngoingLabel(c.work.ongoing_2),
+  resolveOngoingLabel(c.work.ongoing_3),
+];
+const archiveItems = c.work.archive as ArchiveItem[];
 ---
 <section class="section wrap" id="work" aria-labelledby="w-h">
     <header class="section-head"><span class="note note--ink">{c.work.span_1}</span><span class="note">{c.work.span_2}</span></header>
@@ -16,7 +41,12 @@ import { withBase } from "../utils/url";
         <div class="ws__text">
           <div class="ws__meta"><span class="note">{c.work.span_12}</span><span class="note">{c.work.span_13}</span></div>
           <h3 class="h3 ws__title">{c.work.h3_14}</h3>
-          <p class="ws__client note">{c.work.p_15}</p>
+          <div class="ws__sub">
+            <p class="ws__client note">{c.work.p_15}</p>
+            {featuredOngoing[0] && (
+              <span class="work-badge note"><span class="work-badge__dot" aria-hidden="true"></span>{featuredOngoing[0]}</span>
+            )}
+          </div>
           <p class="ws__summary">{c.work.p_16}</p>
           <div class="ws__actions"><button type="button" class="btn btn--ghost" data-ws-try hidden set:html={c.work.button_17_html}></button></div>
         </div>
@@ -48,7 +78,12 @@ import { withBase } from "../utils/url";
         <div class="ws__text">
           <div class="ws__meta"><span class="note">{c.work.span_19}</span><span class="note">{c.work.span_20}</span></div>
           <h3 class="h3 ws__title">{c.work.h3_21}</h3>
-          <p class="ws__client note">{c.work.p_22}</p>
+          <div class="ws__sub">
+            <p class="ws__client note">{c.work.p_22}</p>
+            {featuredOngoing[1] && (
+              <span class="work-badge note"><span class="work-badge__dot" aria-hidden="true"></span>{featuredOngoing[1]}</span>
+            )}
+          </div>
           <p class="ws__summary">{c.work.p_23}</p>
           <div class="ws__actions"><button type="button" class="btn btn--ghost" data-ws-try hidden set:html={c.work.button_24_html}></button></div>
         </div>
@@ -79,7 +114,12 @@ import { withBase } from "../utils/url";
         <div class="ws__text">
           <div class="ws__meta"><span class="note">{c.work.span_26}</span><span class="note">{c.work.span_27}</span></div>
           <h3 class="h3 ws__title">{c.work.h3_28}</h3>
-          <p class="ws__client note">{c.work.p_29}</p>
+          <div class="ws__sub">
+            <p class="ws__client note">{c.work.p_29}</p>
+            {featuredOngoing[2] && (
+              <span class="work-badge note"><span class="work-badge__dot" aria-hidden="true"></span>{featuredOngoing[2]}</span>
+            )}
+          </div>
           <p class="ws__summary">{c.work.p_30}</p>
           <div class="ws__actions"><a class="btn" href="#contact" set:html={c.work.a_31_html}></a></div>
         </div>
@@ -107,10 +147,13 @@ import { withBase } from "../utils/url";
         <span class="note">{c.work.archive_subtitle}</span>
       </div>
       <ul class="archive">
-        {c.work.archive.map((item, i) => {
+        {archiveItems.map((item, i) => {
           const num = String(i + 4).padStart(2, "0");
           const triggerId = `archive-trigger-${num}`;
           const panelId = `archive-panel-${num}`;
+          const ongoingLabel = resolveOngoingLabel(item.ongoing);
+          const sameAsStatus =
+            ongoingLabel && item.status.trim().toLowerCase() === ongoingLabel.toLowerCase();
           return (
             <li class="archive__item" data-archive-item data-reveal="up">
               <button
@@ -124,7 +167,15 @@ import { withBase } from "../utils/url";
               >
                 <span class="archive__n note">{num}</span>
                 <span class="archive__year note">{item.year}</span>
-                <span class="archive__title">{item.title}</span>
+                <span class="archive__title">
+                  <span>{item.title}</span>
+                  {ongoingLabel && (
+                    <span class="work-badge note">
+                      <span class="work-badge__dot" aria-hidden="true"></span>
+                      {ongoingLabel}
+                    </span>
+                  )}
+                </span>
                 <span class="archive__stack note">{item.stack}</span>
                 <span class="archive__toggle" aria-hidden="true"></span>
               </button>
@@ -156,7 +207,15 @@ import { withBase } from "../utils/url";
                         </div>
                         <div class="archive__spec">
                           <dt class="note">Status</dt>
-                          <dd class="note note--ink">{item.status}</dd>
+                          <dd class="note note--ink archive__status">
+                            {!sameAsStatus && <span>{item.status}</span>}
+                            {ongoingLabel && (
+                              <span class="work-badge note">
+                                <span class="work-badge__dot" aria-hidden="true"></span>
+                                {ongoingLabel}
+                              </span>
+                            )}
+                          </dd>
                         </div>
                       </dl>
                       {item.links && item.links.length > 0 && (
