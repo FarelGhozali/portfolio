@@ -1,0 +1,52 @@
+name: Trigger Dependabot Updates
+
+on:
+  workflow_dispatch:
+    inputs:
+      ecosystem:
+        description: Which dependency ecosystem to update
+        required: true
+        type: choice
+        options:
+          - all
+          - npm
+          - github-actions
+        default: all
+
+permissions:
+  contents: write
+
+jobs:
+  trigger-updates:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Dependabot version updates
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ECOSYSTEM: ${{ inputs.ecosystem }}
+        run: |
+          set -euo pipefail
+
+          trigger_update() {
+            local ecosystem="$1"
+            local response
+
+            response="$(gh api \
+              --method POST \
+              -H "Accept: application/vnd.github+json" \
+              -H "X-GitHub-Api-Version: 2026-03-10" \
+              "repos/${GITHUB_REPOSITORY}/dependabot/updates" \
+              -f "package_ecosystem=${ecosystem}" \
+              -f "directory=/")"
+
+            printf '%s\n' "$response" | jq -r \
+              '"Dependabot \(.package_ecosystem) update: \(.status) - \(.html_url)"'
+          }
+
+          if [[ "$ECOSYSTEM" == "all" || "$ECOSYSTEM" == "npm" ]]; then
+            trigger_update npm
+          fi
+
+          if [[ "$ECOSYSTEM" == "all" || "$ECOSYSTEM" == "github-actions" ]]; then
+            trigger_update github-actions
+          fi
